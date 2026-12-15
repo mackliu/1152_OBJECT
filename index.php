@@ -45,33 +45,52 @@ $dog->bark("汪"); */
 
 
 class Dog extends Animal{
-    protected $name;
+    protected $name="小莉";
     protected $type="狗";
-    protected $age;
+    protected $age=5;
     protected $color;
-
+    protected $result="";
 
     function getType(){
         return $this->type;
     }
+    function getName(){
+            $this->result .= $this->name;
+
+        return $this;
+    }
 
     function run(){
-      return    $this->emotion() . "的跑了起來";
+        $this->result .= "跑了起來";
+      return    $this;
     }
 
-    private function emotion(){
-        return $this->name . "顯得開心";
+    function bark($bark="汪"){
+        $this->result .= $bark . $bark . $bark;
+        return $this;
     }
 
-        function bark($bark="鳴"){
-        echo $bark . $bark . $bark;
+    function emotion($emo="顯得開心"){
+        $this->result .= $emo;
+        return  $this;
     }
+
+    function output(){
+
+        return $this->result;
+
+    }
+
 }
 
 $dog=new Dog;
-echo $dog->getType();
-$dog->bark();
-echo $dog->run();
+/* echo $dog->getType(); */
+echo $dog->getName()
+         ->emotion()
+         ->bark()
+         ->run()
+         ->output();
+
 
 
 ?>
