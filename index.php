@@ -10,7 +10,7 @@
 //宣告類別
 class Animal{
     protected $name;
-    public $type;
+    protected $type;
     protected $age;
     protected $color;
 
@@ -36,11 +36,43 @@ class Animal{
     }
 }
 
-$dog=new Animal;
+/* $dog=new Animal;
 $dog->type="狗";
 echo $dog->type;
 $dog->setName("小傑");
 echo $dog->getName();
+$dog->bark("汪"); */
+
+
+class Dog extends Animal{
+    protected $name;
+    protected $type="狗";
+    protected $age;
+    protected $color;
+
+
+    function getType(){
+        return $this->type;
+    }
+
+    function run(){
+      return    $this->emotion() . "的跑了起來";
+    }
+
+    private function emotion(){
+        return $this->name . "顯得開心";
+    }
+
+        function bark($bark="鳴"){
+        echo $bark . $bark . $bark;
+    }
+}
+
+$dog=new Dog;
+echo $dog->getType();
+$dog->bark();
+echo $dog->run();
+
 
 ?>
 </body>
